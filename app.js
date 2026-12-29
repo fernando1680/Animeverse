@@ -182,3 +182,19 @@ function flipMemory(card){
  else{memoryLock=true;const previous=memoryFirst;memoryFirst=null;setTimeout(()=>{previous.textContent="?";card.textContent="?";previous.classList.remove("flipped");card.classList.remove("flipped");previous.setAttribute("aria-label","Carta fechada");card.setAttribute("aria-label","Carta fechada");memoryLock=false;},650);}
 }
 memoryStart.addEventListener("click",startMemory);
+
+/* Menu responsivo */
+const navToggle=document.querySelector("#nav-toggle"),mainNav=document.querySelector("#main-nav");
+if(navToggle&&mainNav){navToggle.addEventListener("click",()=>{const open=mainNav.classList.toggle("open");navToggle.setAttribute("aria-expanded",String(open));navToggle.textContent=open?"✕":"☰";});mainNav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{mainNav.classList.remove("open");navToggle.setAttribute("aria-expanded","false");navToggle.textContent="☰";}));}
+/* Minigame: adivinhe o personagem pelas pistas. */
+const guessRounds=[
+ ["Meu sonho é ser o Rei dos Piratas e adoro carne.","Monkey D. Luffy",["Naruto Uzumaki","Monkey D. Luffy","Son Goku","Tanjiro Kamado"]],
+ ["Sou um ninja que nunca desiste e quero ser Hokage.","Naruto Uzumaki",["Naruto Uzumaki","Satoru Gojo","Levi Ackerman","Vegeta"]],
+ ["Minha paixão é lutar e ficar cada vez mais forte. Uso roupa laranja e tenho cabelo espetado.","Son Goku",["Ichigo Kurosaki","Son Goku","Luffy","Yuji Itadori"]],
+ ["Sou um feiticeiro muito confiante e meus olhos são especiais.","Satoru Gojo",["Satoru Gojo","Sasuke Uchiha","Zenitsu Agatsuma","Eren Yeager"]],
+ ["Sou gentil, uso uma katana e protejo minha irmã.","Tanjiro Kamado",["Levi Ackerman","Tanjiro Kamado","Kakashi Hatake","Vegeta"]],
+ ["Sou conhecido pela disciplina, limpeza e habilidades com espadas.","Levi Ackerman",["Satoru Gojo","Naruto Uzumaki","Levi Ackerman","Roronoa Zoro"]]
+];
+const guessStart=document.querySelector("#guess-start"),guessClue=document.querySelector("#guess-clue"),guessOptions=document.querySelector("#guess-options"),guessResult=document.querySelector("#guess-result");
+let guessRound=null,guessScore=0,guessCount=0;
+if(guessStart){guessStart.addEventListener("click",()=>{guessRound=guessRounds[Math.floor(Math.random()*guessRounds.length)];guessClue.textContent="PISTA: "+guessRound[0];guessOptions.replaceChildren();guessRound[2].forEach(option=>{const b=document.createElement("button");b.type="button";b.textContent=option;b.addEventListener("click",()=>{guessCount++;if(option===guessRound[1]){guessScore++;guessResult.textContent="🎉 Acertou! Pontuação: "+guessScore+"/"+guessCount;}else{guessResult.textContent="Quase! A resposta era "+guessRound[1]+". Pontuação: "+guessScore+"/"+guessCount;}guessOptions.replaceChildren();guessStart.textContent="Próxima pista";});guessOptions.append(b);});guessResult.textContent="Escolha sua resposta!";guessStart.textContent="Nova rodada";});}
