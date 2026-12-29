@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Quizzes de personalidade, desafios e curiosidades para quem ama anime. Descubra seu lado no Animeverse.">
 <meta name="theme-color" content="#100b20"><meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
 <title>Animeverse — Descubra seu universo</title><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
 </head>
 <body>
@@ -13,12 +13,13 @@
 <section class="hero"><div><p class="eyebrow">SEU PRÓXIMO UNIVERSO COMEÇA AQUI</p><h1>Qual é o seu destino no <em>mundo dos animes?</em></h1><p class="lead">Responda aos testes, descubra seu perfil e compartilhe o resultado com seus amigos.</p><a class="cta" href="#quizzes">Explorar quizzes ↗</a><p class="tiny">✦ Testes rápidos. Resultados surpreendentes.</p></div><div class="orb" aria-hidden="true"><span>影</span><b>✧</b><i>⚡</i></div></section>
 <section class="ad"><small>PUBLICIDADE</small><strong>Espaço reservado para anúncios de parceiros</strong><p>Anúncios reais serão ativados após aprovação e configuração da rede publicitária.</p></section>
 <section id="quizzes"><p class="eyebrow">ESCOLHA SEU DESAFIO</p><h2>Encontre seu lado anime</h2><div class="cards">
-<article><div class="art purple">⚔️</div><div class="inside"><small>PERSONALIDADE</small><h3>Qual personagem combina com você?</h3><p>Descubra seu arquétipo de protagonista.</p><button data-quiz="personagem">Fazer o quiz →</button></div></article>
-<article><div class="art blue">🌌</div><div class="inside"><small>DESTINO</small><h3>Qual seria seu poder especial?</h3><p>Descubra sua habilidade única.</p><button data-quiz="poder">Descobrir poder →</button></div></article>
-<article><div class="art orange">🌓</div><div class="inside"><small>ESCOLHAS</small><h3>Herói, anti-herói ou vilão?</h3><p>Suas decisões revelam seu lado.</p><button data-quiz="lado">Revelar meu lado →</button></div></article>
+<article><img class="art-image" src="https://animeanime.jp/imgs/ogp_f/435150.jpg" alt="Personagens de Jujutsu Kaisen" loading="lazy"><div class="inside"><small>PERSONALIDADE · 10 PERGUNTAS</small><h3>Qual personagem combina com você?</h3><p>Descubra seu arquétipo de protagonista.</p><button data-quiz="personagem">Fazer o quiz →</button></div></article>
+<article><img class="art-image" src="https://a.storyblok.com/f/178900/1000x1475/012d37a61a/dragon-ball-super-tall-catalog-france.jpg/m/filters%3Aquality%2895%29format%28webp%29" alt="Personagens de Dragon Ball Super" loading="lazy"><div class="inside"><small>DESTINO · 10 PERGUNTAS</small><h3>Qual seria seu poder especial?</h3><p>Descubra sua habilidade única.</p><button data-quiz="poder">Descobrir poder →</button></div></article>
+<article><img class="art-image" src="https://s.animeanime.jp/imgs/p/64XVvff3mD9cFhi_PU1_DqGg_6ytrq_oqaqr/516396.jpg?zoom=spacing" alt="Personagens de Demon Slayer" loading="lazy"><div class="inside"><small>ESCOLHAS · 10 PERGUNTAS</small><h3>Herói, anti-herói ou vilão?</h3><p>Suas decisões revelam seu lado.</p><button data-quiz="lado">Revelar meu lado →</button></div></article>
+<article><img class="art-image" src="https://i0.hdslb.com/bfs/article/46d4d89ebbfc1b2fdc2416ead3938c8e1152731838.jpg%401192w" alt="Personagens de Jujutsu Kaisen em ação" loading="lazy"><div class="inside"><small>MISTURA DE ANIMES · 10 PERGUNTAS</small><h3>Qual personagem de anime você seria?</h3><p>Responda e descubra se combina com Goku, Gojo, Luffy e outros.</p><button data-quiz="anime">Descobrir personagem →</button></div></article>
 </div></section>
 <section id="sobre" class="about"><div class="star">✧</div><div><p class="eyebrow">FEITO PARA QUEM AMA ANIME</p><h2>Seu resultado merece ser compartilhado.</h2><p>Quizzes originais de entretenimento. Faça os testes, compare respostas e desafie seus amigos.</p></div></section>
 </main>
-<footer><a class="logo" href="#">✦ ANIMEVERSE</a><p>Conteúdo original de entretenimento. Não somos afiliados a estúdios ou franquias de anime.</p><a href="privacidade.html">Política de privacidade</a> · © <span id="year"></span> Animeverse</footer>
+<footer><a class="logo" href="#">✦ ANIMEVERSE</a><p>Conteúdo de entretenimento feito por fãs. Imagens promocionais pertencem aos respectivos estúdios e titulares de direitos; o Animeverse não é afiliado a eles.</p><a href="privacidade.html">Política de privacidade</a> · © <span id="year"></span> Animeverse</footer>
 <dialog id="quiz"><div class="dialog-head"><b class="logo">✦ ANIMEVERSE</b><button id="close" aria-label="Fechar">✕</button></div><div id="content"></div></dialog>
 </body></html>
