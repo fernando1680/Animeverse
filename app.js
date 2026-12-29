@@ -94,7 +94,7 @@ const extraQuestionBank = [["Quando precisa decidir rápido, você...",["Analisa
 const extraResults = {"mente":["🧠","O estrategista","Você observa os detalhes, pensa antes de agir e costuma encontrar soluções inteligentes."],"coracao":["🛡️","O guardião","Lealdade e empatia são suas marcas. Você valoriza as pessoas que caminham ao seu lado."],"coragem":["🔥","O protagonista","Você encara desafios com energia e determinação. Sua força aparece quando não desiste."],"criatividade":["✨","O imprevisível","Você enxerga possibilidades diferentes e transforma situações comuns em aventuras."]};
 extraSpecs.forEach(([id,title,emoji,labels]) => {
  const questions = extraQuestionBank.map(([question,answers]) => [question, answers.map((answer,i)=>[answer, ['mente','coracao','coragem','criatividade'][i]])]);
- data[id] = { title, questions, results: Object.fromEntries(Object.entries(extraResults).map(([key,value])=>[key,[value[0],labels[keys.indexOf(key)],value[2]]])) };
+ data[id] = { title, questions, results: Object.fromEntries(Object.entries(extraResults).map(([key,value],i)=>[key,[value[0],labels[i],value[2]]])) };
 });
 
 const dialog=document.querySelector("#quiz");
@@ -138,3 +138,47 @@ function copy(text){if(navigator.clipboard?.writeText)navigator.clipboard.writeT
 document.querySelectorAll("[data-quiz]").forEach(button=>button.addEventListener("click",()=>start(button.dataset.quiz)));
 document.querySelector("#close").addEventListener("click",()=>{if(typeof dialog.close==="function")dialog.close();else dialog.removeAttribute("open");});
 dialog.addEventListener("click",event=>{if(event.target===dialog){if(typeof dialog.close==="function")dialog.close();else dialog.removeAttribute("open");}});
+
+
+// Interações da central de curiosidades.
+document.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{
+ document.querySelectorAll("[data-filter]").forEach(item=>item.classList.toggle("active",item===button));
+ document.querySelectorAll("#curiosity-grid article").forEach(card=>{card.hidden=button.dataset.filter!=="todos"&&card.dataset.category!==button.dataset.filter;});
+}));
+document.querySelectorAll(".fact-more").forEach(button=>button.addEventListener("click",()=>{
+ const extra=button.nextElementSibling;const open=button.getAttribute("aria-expanded")==="true";
+ button.setAttribute("aria-expanded",String(!open));extra.hidden=open;button.textContent=open?"Ver curiosidade +":"Mostrar menos −";
+}));
+
+// Minigame: reflexos.
+const reactionStart=document.querySelector("#reaction-start"),reactionHit=document.querySelector("#reaction-hit"),reactionResult=document.querySelector("#reaction-result");
+let reactionTimer=null,reactionStarted=0,reactionState="idle";
+reactionStart.addEventListener("click",()=>{
+ clearTimeout(reactionTimer);reactionState="waiting";reactionHit.disabled=true;reactionHit.textContent="Prepare-se...";reactionHit.classList.remove("ready");reactionResult.textContent="Espere o sinal roxo!";
+ reactionTimer=setTimeout(()=>{reactionState="ready";reactionStarted=performance.now();reactionHit.disabled=false;reactionHit.textContent="TOQUE AGORA!";reactionHit.classList.add("ready");},1200+Math.random()*2600);
+});
+reactionHit.addEventListener("click",()=>{
+ if(reactionState==="waiting"){clearTimeout(reactionTimer);reactionState="early";reactionResult.textContent="Queimou a largada! Tente de novo.";reactionHit.textContent="Cedo demais";return;}
+ if(reactionState==="ready"){const ms=Math.round(performance.now()-reactionStarted);reactionState="done";reactionHit.disabled=true;reactionHit.classList.remove("ready");reactionHit.textContent="Desafio concluído";reactionResult.textContent="Seu tempo: "+ms+" ms "+(ms<250?"— reflexos de mestre!":ms<400?"— muito bom!":"— continue treinando!");}
+});
+
+// Minigame: memória com pares.
+const memoryBoard=document.querySelector("#memory-board"),memoryResult=document.querySelector("#memory-result"),memoryStart=document.querySelector("#memory-start");
+const memorySymbols=["🐉","🍥","⚔️","🌊"];
+let memoryFirst=null,memoryLock=false,memoryMatches=0,memoryMoves=0,memoryClock=null,memorySeconds=30;
+function startMemory(){
+ clearInterval(memoryClock);memoryFirst=null;memoryLock=false;memoryMatches=0;memoryMoves=0;memorySeconds=30;
+ const deck=[...memorySymbols,...memorySymbols].sort(()=>Math.random()-.5);memoryBoard.replaceChildren();
+ deck.forEach((symbol,index)=>{const card=document.createElement("button");card.className="memory-card";card.type="button";card.textContent="?";card.dataset.symbol=symbol;card.dataset.index=index;card.setAttribute("aria-label","Carta fechada");card.addEventListener("click",()=>flipMemory(card));memoryBoard.append(card);});
+ memoryResult.textContent="Tempo: 30s · Pares: 0/4 · Jogadas: 0";
+ memoryClock=setInterval(()=>{memorySeconds--;memoryResult.textContent="Tempo: "+memorySeconds+"s · Pares: "+memoryMatches+"/4 · Jogadas: "+memoryMoves;if(memorySeconds<=0){clearInterval(memoryClock);memoryLock=true;memoryResult.textContent="Tempo esgotado! Tente novamente.";memoryBoard.querySelectorAll(".memory-card").forEach(card=>card.disabled=true);}},1000);
+}
+function flipMemory(card){
+ if(memoryLock||card.disabled||card===memoryFirst||card.classList.contains("matched"))return;
+ card.textContent=card.dataset.symbol;card.classList.add("flipped");card.setAttribute("aria-label",card.dataset.symbol);
+ if(!memoryFirst){memoryFirst=card;return;}
+ memoryMoves++;
+ if(memoryFirst.dataset.symbol===card.dataset.symbol){memoryFirst.classList.add("matched");card.classList.add("matched");memoryFirst.disabled=true;card.disabled=true;memoryFirst=null;memoryMatches++;memoryResult.textContent="Tempo: "+memorySeconds+"s · Pares: "+memoryMatches+"/4 · Jogadas: "+memoryMoves;if(memoryMatches===4){clearInterval(memoryClock);memoryResult.textContent="Você venceu em "+memoryMoves+" jogadas! Mandou bem!";}}
+ else{memoryLock=true;const previous=memoryFirst;memoryFirst=null;setTimeout(()=>{previous.textContent="?";card.textContent="?";previous.classList.remove("flipped");card.classList.remove("flipped");previous.setAttribute("aria-label","Carta fechada");card.setAttribute("aria-label","Carta fechada");memoryLock=false;},650);}
+}
+memoryStart.addEventListener("click",startMemory);
