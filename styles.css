@@ -30,3 +30,50 @@ header nav a{font-weight:700}
  .content-section{padding:10px 20px 55px}
  .info-grid,.moment-links{grid-template-columns:1fr}
 }
+
+
+/* Visual renovado, movimento leve e responsivo */
+body{overflow-x:hidden;background:radial-gradient(ellipse at 15% 20%,#4c1d9560,transparent 32%),radial-gradient(ellipse at 90% 55%,#7e22ce25,transparent 35%),#0d0919}
+body:before{content:"🏃";position:fixed;z-index:-1;left:-12vw;bottom:7vh;font-size:clamp(46px,8vw,90px);opacity:.12;filter:drop-shadow(0 0 18px #c084fc);pointer-events:none;animation:anime-run 18s linear infinite}
+body:after{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;opacity:.25;background:radial-gradient(circle at 15% 80%,#a855f755 0 2px,transparent 3px),radial-gradient(circle at 75% 35%,#c084fc66 0 2px,transparent 3px);background-size:170px 190px,230px 210px;animation:stars-drift 24s linear infinite}
+@keyframes anime-run{0%{transform:translateX(-10vw) translateY(0) scaleX(1)}48%{transform:translateX(55vw) translateY(-9px) scaleX(1)}50%{transform:translateX(55vw) translateY(-9px) scaleX(-1)}98%{transform:translateX(-10vw) translateY(0) scaleX(-1)}100%{transform:translateX(-10vw) scaleX(1)}}
+@keyframes stars-drift{to{background-position:170px -190px,-230px 210px}}
+.hero .orb span{animation:orb-pulse 4s ease-in-out infinite}
+@keyframes orb-pulse{50%{transform:translateY(-10px) scale(1.04);box-shadow:0 0 115px #c084fc99,inset -20px -20px 35px #180d31}}
+.cards article,.info-grid article,.game-card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.cards article:hover,.info-grid article:hover,.game-card:hover{transform:translateY(-4px);border-color:#d8b4fe88;box-shadow:0 14px 35px #0005}
+.cards article{grid-template-columns:104px minmax(0,1fr);min-height:145px}
+.art-image{width:104px;height:100%;min-height:145px;max-height:165px;object-fit:cover;object-position:center}
+.content-section{padding-top:32px}
+.info-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.info-grid article span{font-size:10px;letter-spacing:1.5px;color:#d8b4fe;font-weight:800}
+.info-grid article h3{margin:9px 0;font-size:18px}
+.info-grid article p{font-size:13px}
+.info-grid article button,.game-card button{border:1px solid #ffffff2b;background:#ffffff10;color:white;border-radius:10px;padding:10px 13px;font-weight:800;cursor:pointer;margin-top:12px}
+.info-grid article button:hover,.game-card button:hover{background:#8b5cf655}
+.fact-extra{margin-top:12px;padding:12px;border-radius:10px;background:#a78bfa18;color:#e9d5ff;font-size:12px;line-height:1.6}
+.curiosity-filters{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
+.filter{border:1px solid #ffffff28;background:#ffffff0b;color:#eee;padding:10px 16px;border-radius:999px;cursor:pointer;font-weight:700}
+.filter.active{background:linear-gradient(100deg,#7c3aed,#c026d3);border-color:transparent}
+.games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.game-card{border:1px solid #ffffff22;border-radius:18px;padding:22px;background:linear-gradient(145deg,#27183c,#151020)}
+.game-icon{font-size:35px}.game-card h3{margin:8px 0}.game-card p{color:var(--muted);font-size:13px;line-height:1.6}
+#reaction-hit{display:block;width:100%;min-height:54px;background:#ffffff12}
+#reaction-hit.ready{background:linear-gradient(100deg,#7c3aed,#d946ef);animation:ready-pulse .5s ease-in-out infinite alternate}
+#reaction-hit:disabled{opacity:.65}
+@keyframes ready-pulse{to{filter:brightness(1.35);transform:scale(1.015)}}
+.memory-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:15px 0}
+.memory-card{aspect-ratio:1;border:1px solid #ffffff30;border-radius:10px;background:linear-gradient(145deg,#43216b,#24143a);color:white;font-size:clamp(19px,4vw,28px);cursor:pointer}
+.memory-card.flipped,.memory-card.matched{background:#7c3aed;border-color:#e9a8ff}
+.memory-card.matched{opacity:.65}
+.memory-card:disabled{cursor:default}
+[hidden]{display:none!important}
+#moments{padding-top:20px}
+@media(max-width:720px){
+ .cards article{grid-template-columns:88px minmax(0,1fr);min-height:130px}
+ .art-image{width:88px;min-height:130px;max-height:150px}
+ .info-grid,.games-grid{grid-template-columns:1fr}
+ .content-section{padding-left:20px;padding-right:20px}
+ body:before{font-size:48px;opacity:.08}
+}
+@media(prefers-reduced-motion:reduce){body:before,body:after,.hero .orb span{animation:none!important}.cards article,.info-grid article,.game-card{transition:none}}
