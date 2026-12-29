@@ -1,12 +1,125 @@
-const data={
-personagem:{title:"Qual personagem combina com você?",questions:[["Quando surge um problema, você...",[["Pensa numa estratégia","mente"],["Protege quem está por perto","coracao"],["Vai direto para a ação","coragem"],["Procura uma solução diferente","criatividade"]] ],["O que mais te motiva?",[["Aprender e ficar mais forte","mente"],["Ver meus amigos bem","coracao"],["Superar desafios","coragem"],["Descobrir coisas novas","criatividade"]] ],["Num grupo, você é...",[["A mente que planeja","mente"],["A pessoa confiável","coracao"],["Quem toma a iniciativa","coragem"],["Quem tem ideias inesperadas","criatividade"]]]],results:{mente:["🧠","O estrategista","Você observa, aprende e pensa alguns passos à frente. Sua maior força é transformar inteligência em atitude."],coracao:["🛡️","O guardião","Lealdade é sua marca. Você encontra força nas pessoas que ama e não abandona seu time."],coragem:["🔥","O destemido","Coragem e energia movem você. Desafios são convites para mostrar do que é capaz."],criatividade:["✨","O espírito livre","Sua criatividade abre caminhos onde ninguém vê. Você gosta de explorar e surpreender."]}},
-poder:{title:"Qual seria seu poder especial?",questions:[["Escolha um cenário:",[["Uma montanha na tempestade","raio"],["Uma floresta antiga","natureza"],["Uma cidade iluminada","luz"],["Um templo silencioso","mente"]] ],["Sua maior arma seria...",[["Velocidade","raio"],["Resistência","natureza"],["Precisão","luz"],["Controle","mente"]] ],["Como venceria um desafio?",[["Movimentos rápidos","raio"],["Paciência e força","natureza"],["Um golpe certeiro","luz"],["Estratégia","mente"]]]],results:{raio:["⚡","Domínio do Relâmpago","Veloz, intenso e imprevisível. Seu poder cresce quando precisa agir com coragem."],natureza:["🌿","Força da Natureza","Resistência e equilíbrio são suas marcas. Grandes conquistas levam tempo."],luz:["🌟","Luz Astral","Precisão e brilho definem seu estilo. Você encontra oportunidades nos momentos difíceis."],mente:["🔮","Mente Arcana","Seu poder é controlar o ritmo com foco, leitura e estratégia."]}},
-lado:{title:"Herói, anti-herói ou vilão?",questions:[["Você encontra uma regra injusta. O que faz?",[["Tento mudar e proteger todos","heroi"],["Quebro a regra se necessário","anti"],["Uso a situação a meu favor","vilao"]] ],["O que importa numa missão?",[["Salvar quem precisa","heroi"],["Concluir do meu jeito","anti"],["Alcançar meu objetivo","vilao"]] ],["Alguém te traiu. Como reage?",[["Dou chance se houver mudança","heroi"],["Me afasto e sigo","anti"],["Não saio perdendo","vilao"]]]],results:{heroi:["🦸","Herói","Você acredita em fazer a diferença. Sua força está nos seus valores."],anti:["🌘","Anti-herói","Você segue suas próprias regras e sabe por que luta."],vilao:["👑","Vilão estrategista","Ambição e determinação fazem parte do seu perfil. Seu desafio é decidir o que vale conquistar."]}}
+const data = {
+personagem: {
+ title: "Qual personagem combina com você?",
+ questions: [
+  ["Quando surge um problema, você...", [["Pensa numa estratégia","mente"],["Protege quem está por perto","coracao"],["Vai direto para a ação","coragem"],["Procura uma solução diferente","criatividade"]]],
+  ["O que mais te motiva?", [["Aprender e ficar mais forte","mente"],["Ver meus amigos bem","coracao"],["Superar desafios","coragem"],["Descobrir coisas novas","criatividade"]]],
+  ["Num grupo, você é...", [["A mente que planeja","mente"],["A pessoa confiável","coracao"],["Quem toma a iniciativa","coragem"],["Quem tem ideias inesperadas","criatividade"]]],
+  ["Diante de um rival, você...", [["Estuda seus pontos fracos","mente"],["Tenta entender sua história","coracao"],["Aceita o desafio na hora","coragem"],["Surpreende com algo novo","criatividade"]]],
+  ["Qual treino escolheria?", [["Xadrez e leitura de estratégia","mente"],["Treinar em equipe","coracao"],["Desafios físicos intensos","coragem"],["Experimentar técnicas diferentes","criatividade"]]],
+  ["Quando seu plano falha...", [["Recalcula a rota","mente"],["Pede ajuda ao time","coracao"],["Continua tentando","coragem"],["Inventa outro caminho","criatividade"]]],
+  ["O que seus amigos mais valorizam?", [["Seus conselhos","mente"],["Sua lealdade","coracao"],["Sua determinação","coragem"],["Seu jeito original","criatividade"]]],
+  ["Numa aventura, você prefere...", [["Investigar antes de agir","mente"],["Viajar com pessoas queridas","coracao"],["Encarar o maior desafio","coragem"],["Explorar o desconhecido","criatividade"]]],
+  ["Qual item levaria para uma missão?", [["Um mapa detalhado","mente"],["Um amuleto de amizade","coracao"],["Uma espada de treino","coragem"],["Um kit de invenções","criatividade"]]],
+  ["Qual frase combina mais com você?", [["Conhecimento muda o jogo","mente"],["Ninguém fica para trás","coracao"],["Eu não desisto fácil","coragem"],["Sempre existe outro jeito","criatividade"]]]
+ ],
+ results: {
+  mente:["🧠","O estrategista","Você observa, aprende e pensa alguns passos à frente. Sua maior força é transformar inteligência em atitude."],
+  coracao:["🛡️","O guardião","Lealdade é sua marca. Você encontra força nas pessoas que ama e não abandona seu time."],
+  coragem:["🔥","O destemido","Coragem e energia movem você. Desafios são convites para mostrar do que é capaz."],
+  criatividade:["✨","O espírito livre","Sua criatividade abre caminhos onde ninguém vê. Você gosta de explorar e surpreender."]
+ }
+},
+poder: {
+ title:"Qual seria seu poder especial?",
+ questions:[
+  ["Escolha um cenário:",[["Uma montanha durante a tempestade","raio"],["Uma floresta antiga","natureza"],["Uma cidade cheia de luzes","luz"],["Um templo silencioso","mente"]]],
+  ["Sua maior arma seria...",[["Velocidade","raio"],["Resistência","natureza"],["Precisão","luz"],["Controle","mente"]]],
+  ["Como venceria um desafio?",[["Movimentos rápidos","raio"],["Paciência e força","natureza"],["Um golpe certeiro","luz"],["Estratégia","mente"]]],
+  ["Qual fenômeno chamaria sua atenção?",[["Um raio cortando o céu","raio"],["Raízes rompendo a pedra","natureza"],["Aurora iluminando a noite","luz"],["Uma ilusão perfeita","mente"]]],
+  ["Escolha um estilo de combate:",[["Ataques rápidos em sequência","raio"],["Defesa firme e contra-ataque","natureza"],["Movimentos precisos","luz"],["Antecipar cada movimento","mente"]]],
+  ["Seu poder seria mais útil para...",[["Chegar antes de todos","raio"],["Proteger um lugar","natureza"],["Encontrar o caminho","luz"],["Resolver enigmas","mente"]]],
+  ["Qual treinamento faria?",[["Corrida e reflexos","raio"],["Equilíbrio e resistência","natureza"],["Mira e concentração","luz"],["Meditação e foco","mente"]]],
+  ["Uma energia aparece diante de você. Ela...",[["Estala como eletricidade","raio"],["Cresce como uma planta","natureza"],["Brilha como um sol","luz"],["Flutua como símbolos","mente"]]],
+  ["Em uma equipe, seu poder seria...",[["A velocidade de resposta","raio"],["A defesa do grupo","natureza"],["A precisão decisiva","luz"],["O controle da situação","mente"]]],
+  ["Escolha o efeito do seu golpe final:",[["Uma explosão elétrica","raio"],["Uma onda de energia natural","natureza"],["Um feixe luminoso","luz"],["Uma técnica mental","mente"]]]
+ ],
+ results:{
+  raio:["⚡","Domínio do Relâmpago","Veloz, intenso e imprevisível. Seu poder cresce quando precisa agir com coragem."],
+  natureza:["🌿","Força da Natureza","Resistência e equilíbrio são suas marcas. Grandes conquistas levam tempo."],
+  luz:["🌟","Luz Astral","Precisão e brilho definem seu estilo. Você encontra oportunidades nos momentos difíceis."],
+  mente:["🔮","Mente Arcana","Seu poder é controlar o ritmo com foco, leitura e estratégia."]
+ }
+},
+lado:{
+ title:"Herói, anti-herói ou vilão?",
+ questions:[
+  ["Você encontra uma regra injusta. O que faz?",[["Tento mudar e proteger todos","heroi"],["Quebro a regra se necessário","anti"],["Uso a situação a meu favor","vilao"]]],
+  ["O que importa numa missão?",[["Salvar quem precisa","heroi"],["Concluir do meu jeito","anti"],["Alcançar meu objetivo","vilao"]]],
+  ["Alguém te traiu. Como reage?",[["Dou chance se houver mudança","heroi"],["Me afasto e sigo","anti"],["Não saio perdendo","vilao"]]],
+  ["Um desconhecido pede ajuda no caminho. Você...",[["Para e ajuda","heroi"],["Ajuda se não colocar sua missão em risco","anti"],["Pensa no que pode ganhar","vilao"]]],
+  ["Como lideraria uma equipe?",[["Ouvindo e protegendo todos","heroi"],["Dando liberdade e cobrando resultado","anti"],["Exigindo obediência","vilao"]]],
+  ["O que faria com um poder enorme?",[["Usaria para defender pessoas","heroi"],["Usaria quando julgasse necessário","anti"],["Buscaria conquistar meus objetivos","vilao"]]],
+  ["Quando perde uma disputa...",[["Reconheço e tento melhorar","heroi"],["Analiso e volto mais preparado","anti"],["Procuro uma forma de virar o jogo","vilao"]]],
+  ["Qual recompensa escolheria?",[["Ver todos em segurança","heroi"],["Ter liberdade para seguir meu caminho","anti"],["Ter influência e poder","vilao"]]],
+  ["Um rival está em perigo. Você...",[["Ajuda, apesar da rivalidade","heroi"],["Ajuda se isso não comprometer seus limites","anti"],["Deixa que ele resolva sozinho","vilao"]]],
+  ["Qual lema combina mais com você?",[["A força existe para proteger","heroi"],["Minhas escolhas, minhas regras","anti"],["O mundo pertence a quem ousa","vilao"]]]
+ ],
+ results:{
+  heroi:["🦸","Herói","Você acredita em fazer a diferença. Sua força está nos seus valores e na vontade de proteger quem precisa."],
+  anti:["🌘","Anti-herói","Você segue suas próprias regras e sabe por que luta. Nem sempre escolhe o caminho mais fácil."],
+  vilao:["👑","Vilão estrategista","Ambição e determinação fazem parte do seu perfil. Seu desafio é decidir o que vale conquistar."]
+ }
+},
+anime:{
+ title:"Qual personagem de anime você seria?",
+ questions:[
+  ["Quando alguém te desafia, você...",[["Aceita na hora e aprende lutando","goku"],["Treina até superar todo mundo","vegeta"],["Sorri porque já leu a situação","gojo"],["Protege os amigos primeiro","yuji"]]],
+  ["Qual seria seu maior objetivo?",[["Ficar mais forte e conhecer o mundo","luffy"],["Proteger quem amo, custe o que custar","tanjiro"],["Ser reconhecido por todos","naruto"],["Cumprir a missão com eficiência","levi"]]],
+  ["Seu melhor talento é...",[["Otimismo e energia sem fim","goku"],["Disciplina e orgulho","vegeta"],["Confiança e criatividade","gojo"],["Empatia e coragem","yuji"]]],
+  ["Em uma equipe, você costuma...",[["Animar todos e improvisar","luffy"],["Cuidar de cada pessoa","tanjiro"],["Unir o grupo com persistência","naruto"],["Organizar tudo sem perder tempo","levi"]]],
+  ["Quando as coisas ficam difíceis...",[["Encaro como um treino novo","goku"],["Fico ainda mais determinado","vegeta"],["Mantenho a calma e penso rápido","gojo"],["Continuo mesmo com medo","yuji"]]],
+  ["Qual aventura escolheria?",[["Um torneio para testar meus limites","goku"],["Uma jornada para superar meu passado","vegeta"],["Uma missão misteriosa com meus alunos","gojo"],["Uma tarefa perigosa para salvar alguém","yuji"]]],
+  ["O que mais te irrita?",[["Não poder tentar algo novo","luffy"],["Ver alguém machucar minha família","tanjiro"],["Ser subestimado","naruto"],["Desorganização em uma missão","levi"]]],
+  ["Qual frase combina com você?",[["Sempre existe alguém mais forte para enfrentar","goku"],["Meu orgulho não me deixa desistir","vegeta"],["Relaxa, eu cuido disso","gojo"],["Não vou abandonar ninguém","yuji"]]],
+  ["Como resolveria um conflito entre amigos?",[["Chamaria todos para conversar e comer","luffy"],["Tentaria entender os dois lados","tanjiro"],["Insistiria até todos se ouvirem","naruto"],["Seria direto e colocaria ordem","levi"]]],
+  ["Escolha um símbolo para sua jornada:",[["Uma esfera do dragão","goku"],["Uma armadura de batalha","vegeta"],["Uma venda misteriosa","gojo"],["Uma faixa de companheiro","yuji"]]]
+ ],
+ results:{
+  goku:["🐉","Son Goku — Dragon Ball","Você é espontâneo, otimista e movido pela vontade de superar seus limites. Desafios são oportunidades de crescer."],
+  vegeta:["🔥","Vegeta — Dragon Ball","Determinação, disciplina e orgulho definem seu jeito. Você trabalha duro para conquistar seu espaço."],
+  gojo:["🌀","Satoru Gojo — Jujutsu Kaisen","Confiante, inteligente e imprevisível. Você costuma manter a leveza mesmo quando a situação fica séria."],
+  yuji:["👊","Yuji Itadori — Jujutsu Kaisen","Seu coração fala alto. Você encara dificuldades e tenta fazer o que considera certo."],
+  tanjiro:["🌊","Tanjiro Kamado — Demon Slayer","Gentil e persistente, você não perde a humanidade mesmo nos momentos mais complicados."],
+  luffy:["🏴‍☠️","Monkey D. Luffy — One Piece","Livre, leal e aventureiro. Você valoriza seus amigos e não deixa de perseguir seus sonhos."],
+  naruto:["🍥","Naruto Uzumaki — Naruto","Você é persistente e acredita nas pessoas. Mesmo quando duvidam de você, continua tentando."],
+  levi:["⚔️","Levi Ackerman — Attack on Titan","Prático, observador e responsável. Você prefere atitudes concretas a grandes discursos."]
+ }
+}
 };
-const dialog=document.querySelector("#quiz"),content=document.querySelector("#content");let quiz,step=0,scores={};
+const dialog=document.querySelector("#quiz");
+const content=document.querySelector("#content");
+let quiz,step=0,scores={};
 document.querySelector("#year").textContent=new Date().getFullYear();
-function start(id){quiz=data[id];step=0;scores={};render();dialog.showModal()}
-function render(){const [q,opts]=quiz.questions[step];content.replaceChildren();const label=document.createElement("p");label.className="q-label";label.textContent="PERGUNTA "+(step+1)+" DE "+quiz.questions.length;const bar=document.createElement("div");bar.className="bar";const fill=document.createElement("span");fill.style.width=(step/quiz.questions.length*100)+"%";bar.append(fill);const title=document.createElement("h2");title.className="question";title.textContent=q;const answers=document.createElement("div");answers.className="answers";opts.forEach(([text,key])=>{const b=document.createElement("button");b.type="button";b.textContent=text;b.addEventListener("click",()=>{scores[key]=(scores[key]||0)+1;step++;step<quiz.questions.length?render():result()});answers.append(b)});content.append(label,bar,title,answers)}
-function result(){const key=Object.keys(scores).sort((a,b)=>scores[b]-scores[a])[0];const [emoji,name,desc]=quiz.results[key];content.replaceChildren();const box=document.createElement("div");box.className="result";const label=document.createElement("p");label.className="q-label";label.textContent="SEU RESULTADO";const icon=document.createElement("div");icon.style.fontSize="55px";icon.textContent=emoji;const title=document.createElement("h2");title.textContent=name;const p=document.createElement("p");p.textContent=desc;const share=document.createElement("button");share.textContent="Compartilhar resultado";share.addEventListener("click",async()=>{const text="Meu resultado no Animeverse: "+name+" — "+desc;if(navigator.share){try{await navigator.share({title:"Meu resultado Animeverse",text,url:location.href})}catch(e){if(e.name!=="AbortError")copy(text)}}else copy(text)});const again=document.createElement("button");again.className="again";again.textContent="Refazer quiz";again.addEventListener("click",()=>{step=0;scores={};render()});box.append(label,icon,title,p,share,again);content.append(box)}
-function copy(text){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>alert("Resultado copiado!")).catch(()=>alert(text));else alert(text)}
-document.querySelectorAll("[data-quiz]").forEach(b=>b.addEventListener("click",()=>start(b.dataset.quiz)));document.querySelector("#close").addEventListener("click",()=>dialog.close());dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
+function start(id){quiz=data[id];step=0;scores={};render();dialog.showModal();}
+function render(){
+ const [question,options]=quiz.questions[step];
+ content.replaceChildren();
+ const label=document.createElement("p");label.className="q-label";label.textContent="PERGUNTA "+(step+1)+" DE "+quiz.questions.length;
+ const bar=document.createElement("div");bar.className="bar";
+ const fill=document.createElement("span");fill.style.width=(step/quiz.questions.length*100)+"%";bar.append(fill);
+ const title=document.createElement("h2");title.className="question";title.textContent=question;
+ const answers=document.createElement("div");answers.className="answers";
+ options.forEach(([text,key])=>{const button=document.createElement("button");button.type="button";button.textContent=text;button.addEventListener("click",()=>{scores[key]=(scores[key]||0)+1;step++;if(step<quiz.questions.length)render();else result();});answers.append(button);});
+ content.append(label,bar,title,answers);
+}
+function result(){
+ const highest=Math.max(...Object.values(scores));
+ const winners=Object.keys(scores).filter(key=>scores[key]===highest);
+ const key=winners[Math.floor(Math.random()*winners.length)];
+ const [emoji,name,description]=quiz.results[key];
+ content.replaceChildren();
+ const box=document.createElement("div");box.className="result";
+ const label=document.createElement("p");label.className="q-label";label.textContent="SEU RESULTADO";
+ const icon=document.createElement("div");icon.className="result-icon";icon.textContent=emoji;
+ const title=document.createElement("h2");title.textContent=name;
+ const paragraph=document.createElement("p");paragraph.textContent=description;
+ const share=document.createElement("button");share.textContent="Compartilhar resultado";
+ share.addEventListener("click",async()=>{const text="Meu resultado no Animeverse: "+name+" — "+description;if(navigator.share){try{await navigator.share({title:"Meu resultado Animeverse",text,url:location.href});}catch(error){if(error.name!=="AbortError")copy(text);}}else copy(text);});
+ const again=document.createElement("button");again.className="again";again.textContent="Refazer quiz";again.addEventListener("click",()=>{step=0;scores={};render();});
+ box.append(label,icon,title,paragraph,share,again);content.append(box);
+}
+function copy(text){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>alert("Resultado copiado!")).catch(()=>alert(text));else alert(text);}
+document.querySelectorAll("[data-quiz]").forEach(button=>button.addEventListener("click",()=>start(button.dataset.quiz)));
+document.querySelector("#close").addEventListener("click",()=>dialog.close());
+dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
