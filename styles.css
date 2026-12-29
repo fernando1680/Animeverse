@@ -170,3 +170,35 @@ main>section{width:100%;max-width:100%;min-width:0}
  .about{width:calc(100% - 32px);margin:0 16px 40px;padding:20px}
  body>footer{width:100%;padding:25px 18px 40px}
 }
+
+
+/* HOTFIX DEFINITIVO: ocupar a viewport inteira em qualquer modo do navegador */
+html,body{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0}
+body{overflow-x:hidden!important;background:radial-gradient(ellipse at 12% 8%,#45206b 0,transparent 38%),radial-gradient(ellipse at 88% 72%,#32134e 0,transparent 42%),#100b20!important}
+body>header.site-header,body>main,body>footer,
+header,main,footer{width:100%!important;max-width:none!important;min-width:0!important;margin-left:0!important;margin-right:0!important}
+body>main{display:block!important}
+body>main>section{display:block;box-sizing:border-box;width:100%!important;max-width:none!important;min-width:0!important}
+.hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(240px,.8fr)!important;width:100%!important;padding-left:clamp(18px,5vw,64px)!important;padding-right:clamp(18px,5vw,64px)!important}
+.ad,#quizzes,.content-section{box-sizing:border-box;width:100%!important;max-width:none!important}
+#quizzes{padding-left:clamp(18px,5vw,64px)!important;padding-right:clamp(18px,5vw,64px)!important}
+.cards{width:100%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.cards article{min-width:0!important}
+.content-section{padding-left:clamp(18px,5vw,64px)!important;padding-right:clamp(18px,5vw,64px)!important}
+.info-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.games-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:760px){
+ .hero{grid-template-columns:minmax(0,1fr)!important;padding:28px 18px 38px!important}
+ .hero h1{font-size:clamp(34px,9vw,48px)!important}
+ .orb{grid-row:1!important;height:210px!important}
+ #quizzes{padding:0 16px 55px!important}
+ .cards{grid-template-columns:minmax(0,1fr)!important}
+ .cards article{grid-template-columns:88px minmax(0,1fr)!important}
+ .art-image{width:88px!important;min-width:88px!important;min-height:128px!important}
+ .content-section{padding:32px 16px 50px!important}
+ .info-grid,.games-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .game-section{width:calc(100% - 24px)!important;margin:0 12px 40px!important}
+}
+@media(max-width:480px){
+ .info-grid,.games-grid{grid-template-columns:minmax(0,1fr)!important}
+}
