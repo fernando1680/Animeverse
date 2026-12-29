@@ -77,3 +77,55 @@ body:after{content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;opac
  body:before{font-size:48px;opacity:.08}
 }
 @media(prefers-reduced-motion:reduce){body:before,body:after,.hero .orb span{animation:none!important}.cards article,.info-grid article,.game-card{transition:none}}
+
+
+/* Redesign visual Animeverse: universo claro, colorido e animado */
+:root{color-scheme:light;--bg:#f4f0ff;--panel:#fff;--muted:#6c6680;--pink:#ec4899;--purple:#7655e8;--ink:#292044}
+body{background:radial-gradient(ellipse at 8% 8%,#ffe0f0 0,transparent 30%),radial-gradient(ellipse at 92% 20%,#d9e8ff 0,transparent 32%),linear-gradient(135deg,#faf5ff,#eef5ff 52%,#fff3f8);background-attachment:fixed;color:var(--ink);position:relative;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px);opacity:.5}
+body:before{width:280px;height:280px;left:-90px;top:35%;background:radial-gradient(circle,#f9a8d4,transparent 70%);animation:floaty 12s ease-in-out infinite}
+body:after{width:340px;height:340px;right:-130px;top:65%;background:radial-gradient(circle,#a5b4fc,transparent 70%);animation:floaty 15s ease-in-out infinite reverse}
+@keyframes floaty{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(25px,-35px,0)}}
+.site-header{position:sticky;top:0;z-index:20;max-width:none;height:78px;padding:0 max(25px,calc((100vw - 1120px)/2));background:#ffffffd9;border-bottom:1px solid #ddd5f5;backdrop-filter:blur(16px);box-shadow:0 8px 28px #5941a10d}
+.brand{display:inline-flex;align-items:center;gap:9px;color:#292044;text-decoration:none;font:900 18px 'Trebuchet MS',Arial,sans-serif;letter-spacing:1.3px}
+.brand>span:last-child{display:flex;flex-direction:column;line-height:1}
+.brand-accent{color:#8b5cf6}.brand small{font:700 8px Arial,sans-serif;letter-spacing:3px;color:#a18abf;margin-top:5px}
+.brand-mark{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;color:white;font-size:23px;background:linear-gradient(135deg,#8b5cf6,#ec4899);box-shadow:0 5px 15px #9b75ef55;animation:markPulse 3s ease-in-out infinite}
+@keyframes markPulse{50%{transform:rotate(12deg) scale(1.08);box-shadow:0 7px 22px #ec489955}}
+.site-header nav{display:flex;align-items:center;gap:9px}.site-header nav a{color:#554b70;padding:11px 13px;border-radius:13px;font-size:13px;font-weight:800;transition:.25s}
+.site-header nav a:hover{background:#eee7ff;color:#7045dc;transform:translateY(-2px)}
+.nav-toggle{display:none;border:0;background:#eee7ff;color:#6844ce;border-radius:12px;padding:10px 13px;font-size:19px}
+.hero{position:relative;isolation:isolate;min-height:490px}.hero:before{content:"✦  ✧  ·  ✦  ·  ✧";position:absolute;z-index:-1;right:5%;top:15%;font-size:38px;letter-spacing:28px;color:#a78bfa55;animation:twinkle 4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.25;transform:translateY(-12px)}}
+.eyebrow{color:#8b5cf6}.hero h1 em{background-image:linear-gradient(90deg,#7655e8,#ec4899,#f59e0b)}
+.lead,.tiny,.ad p,.inside p,.about p:last-child{color:#716987}
+.cta{box-shadow:0 10px 24px #9b6bf044;transition:transform .2s,box-shadow .2s}.cta:hover{transform:translateY(-3px);box-shadow:0 15px 28px #9b6bf066}
+.orb span{box-shadow:0 0 70px #a78bfa88,inset -20px -20px 35px #32175c;animation:orbFloat 5s ease-in-out infinite}
+@keyframes orbFloat{50%{transform:translateY(-13px) rotate(5deg)}}
+.ad{background:#ffffffa8;border-color:#d8ccef}
+.cards article,.game-card,.fact-card{background:#ffffffd9;border:1px solid #e4dcf5;box-shadow:0 12px 32px #66519b12;transition:transform .25s,box-shadow .25s}
+.cards article:hover,.game-card:hover,.fact-card:hover{transform:translateY(-5px);box-shadow:0 18px 38px #66519b22}
+.inside small{color:#8b5cf6}.inside h3{color:#292044}.inside button{background:linear-gradient(100deg,#8b5cf6,#ec4899);border:0;color:white;box-shadow:0 6px 15px #8b5cf633}
+.content-section{padding:45px 25px 75px}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:20px}.section-lead{color:#746c89;line-height:1.7;max-width:650px}.heading-sticker{background:#fff;border:1px solid #eadcfb;color:#8b5cf6;padding:12px 16px;border-radius:18px;font-weight:900;white-space:nowrap;box-shadow:0 8px 20px #7655e811}
+.curiosity-filters{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0}.filter{border:1px solid #dfd5f3;border-radius:999px;padding:10px 16px;background:#ffffffb8;color:#665b80;font-weight:800;cursor:pointer;transition:.2s}.filter.active,.filter:hover{background:linear-gradient(100deg,#8b5cf6,#ec4899);color:#fff;border-color:transparent;box-shadow:0 7px 16px #9b6bf033}
+.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}
+.fact-card{padding:0!important;overflow:hidden;border-radius:20px!important;display:flex;flex-direction:column}
+.fact-card[hidden]{display:none}
+.fact-card>img{width:100%;height:165px;object-fit:cover;object-position:center 25%;background:linear-gradient(135deg,#e9d5ff,#fbcfe8);transition:transform .45s}
+.fact-card:hover>img{transform:scale(1.045)}
+.fact-body{padding:18px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.fact-tag{font-size:9px;letter-spacing:1.2px;font-weight:900;color:#9862dc}
+.fact-body h3{font:800 19px 'Trebuchet MS',Arial,sans-serif;color:#302449;margin:10px 0}
+.fact-body p{font-size:12px;line-height:1.7;color:#766d88;margin:0 0 14px}
+.fact-more{margin-top:auto;border:0;background:#f1eaff;color:#7046d4;border-radius:11px;padding:11px 13px;font-weight:900;cursor:pointer;width:100%;text-align:left;display:flex;justify-content:space-between}
+.fact-more:hover{background:#e8dcff}.fact-extra{margin-top:13px;padding:13px;border-radius:12px;background:#fff5fb;color:#6d587b;font-size:12px;line-height:1.7;animation:fadeUp .25s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.game-section{background:linear-gradient(130deg,#eee8ffbb,#ffe8f3bb);border-radius:30px;margin:0 25px 65px;padding:38px 25px}
+.games-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.game-card{border-radius:20px;padding:20px;color:#302449}.game-card h3{font:800 19px 'Trebuchet MS',Arial,sans-serif}.game-card p{color:#716987;font-size:12px;line-height:1.6}.game-icon{font-size:32px}.game-card button{border:0;border-radius:10px;background:linear-gradient(100deg,#8b5cf6,#ec4899);color:white;font-weight:900;padding:11px 14px;cursor:pointer;margin:5px 5px 5px 0}.game-card button:disabled{opacity:.45}.game-card button.ready{background:#ec4899;animation:markPulse .6s infinite}
+.guess-clue{padding:13px;background:#f2edff;border-radius:12px;color:#57477c;font-weight:800;font-size:13px;min-height:58px;line-height:1.5}.guess-options{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}.guess-options button{margin:0;background:#fff;color:#6949bd;border:1px solid #e5dcf7}.guess-options button:hover{background:#f2eaff}
+.memory-card{background:#eee7ff!important;color:#7655e8!important;border:1px solid #d8c8fa!important}.memory-card.flipped,.memory-card.matched{background:#fce7f3!important;color:#a21caf!important}
+.moment-links a{background:#ffffffc9;color:#6848b5;border:1px solid #e4dcf5;border-radius:14px;padding:15px;box-shadow:0 8px 20px #66519b10}.about{background:linear-gradient(110deg,#e8ddff,#ffe2f1);color:#34244f}.about p:last-child{color:#665b80}
+footer{border-color:#e0d8ef;color:#756b89}footer a{color:#7655c5}dialog{background:#fff;color:#302449;border-color:#dfd4f1;box-shadow:0 20px 70px #30204433}dialog::backdrop{background:#261b43aa;backdrop-filter:blur(8px)}#close{color:#5e4c80;background:#f2edff;border-color:#e5dcf7}.question{color:#302449}.answers button,.result button{color:#584a75;background:#f5f0ff;border-color:#e4dcf5}.answers button:hover{background:#f1e6ff;border-color:#a78bfa}.q-label{color:#925fe1}.result p{color:#766d88}
+@media(max-width:800px){.site-header{padding:0 18px}.nav-toggle{display:block}.site-header nav{display:none;position:absolute;top:69px;left:12px;right:12px;padding:12px;background:#fffffffa;border:1px solid #e5dcf7;border-radius:17px;box-shadow:0 12px 28px #49376a22;flex-direction:column;align-items:stretch}.site-header nav.open{display:flex}.site-header nav a{padding:13px}.info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.games-grid{grid-template-columns:1fr 1fr}.section-heading{align-items:flex-start}.heading-sticker{font-size:10px}}
+@media(max-width:540px){.brand{font-size:15px}.brand-mark{width:34px;height:34px}.hero{padding-top:28px}.hero h1{font-size:42px}.content-section{padding:35px 20px 55px}.info-grid,.games-grid{grid-template-columns:1fr}.fact-card>img{height:185px}.section-heading{display:block}.heading-sticker{display:inline-block;margin-top:8px}.game-section{margin:0 12px 45px;padding:25px 15px}.site-header{height:68px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
