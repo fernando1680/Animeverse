@@ -87,11 +87,26 @@ anime:{
  }
 }
 };
+
+// Quizzes extras do Animeverse: 10 perguntas em cada desafio.
+const extraSpecs = [["jornada","Qual seria seu papel em um anime?","🎭",["O estrategista","O protetor","O protagonista","O personagem misterioso"]],["dupla","Qual dupla de anime combina com você?","🤝",["A dupla inteligente","A dupla leal","A dupla competitiva","A dupla divertida"]],["universo","Em qual universo de anime você viveria?","🌌",["Um mundo de estratégia","Um mundo de laços fortes","Um mundo de grandes batalhas","Um mundo de aventuras"]],["equipe","Qual equipe de anime seria a sua?","👥",["Os planejadores","Os companheiros","Os guerreiros","Os exploradores"]],["treino","Qual treinamento de anime combina com você?","🥋",["Treino mental","Treino em equipe","Treino intenso","Treino criativo"]],["arma","Qual arma/estilo de luta seria seu?","⚔️",["Técnica e precisão","Defesa e proteção","Força e velocidade","Truques inesperados"]],["vilarejo","De qual vila ou clã fictício você seria?","🏯",["Clã estrategista","Clã protetor","Clã guerreiro","Clã inventivo"]],["missao","Que tipo de missão você receberia?","🧭",["Investigar um mistério","Resgatar aliados","Enfrentar um grande rival","Explorar um lugar novo"]],["rival","Que rival de anime seria perfeito para você?","🔥",["Um rival cerebral","Um rival de bom coração","Um rival poderoso","Um rival imprevisível"]],["trilha","Qual trilha sonora de anime combina com sua vida?","🎵",["Tema de suspense","Tema emocionante","Tema épico de batalha","Tema leve e aventureiro"]]];
+const extraQuestionBank = [["Quando precisa decidir rápido, você...",["Analisa as opções","Pensa em quem será afetado","Confia no instinto","Tenta uma saída diferente"]],["Seu maior ponto forte é...",["Raciocínio","Lealdade","Determinação","Criatividade"]],["Num dia livre, você prefere...",["Resolver um desafio","Ficar com amigos","Praticar algo difícil","Conhecer algo novo"]],["Se algo dá errado, você...",["Reorganiza o plano","Pede apoio ao grupo","Tenta novamente","Muda a estratégia"]],["O que mais admira nas pessoas?",["Inteligência","Bondade","Coragem","Originalidade"]],["Em uma aventura, você seria...",["Quem monta o plano","Quem protege o grupo","Quem vai na frente","Quem encontra atalhos"]],["Qual ambiente combina com você?",["Uma biblioteca secreta","Uma casa cheia de amigos","Uma arena de treino","Uma cidade desconhecida"]],["Como enfrenta um rival?",["Com estratégia","Com respeito","Com esforço e coragem","Com criatividade"]],["O que não pode faltar numa equipe?",["Organização","Confiança","Atitude","Ideias novas"]],["Escolha um lema:",["Pense antes de agir","Juntos somos mais fortes","Nunca desista","Sempre há outro caminho"]]];
+const extraResults = {"mente":["🧠","O estrategista","Você observa os detalhes, pensa antes de agir e costuma encontrar soluções inteligentes."],"coracao":["🛡️","O guardião","Lealdade e empatia são suas marcas. Você valoriza as pessoas que caminham ao seu lado."],"coragem":["🔥","O protagonista","Você encara desafios com energia e determinação. Sua força aparece quando não desiste."],"criatividade":["✨","O imprevisível","Você enxerga possibilidades diferentes e transforma situações comuns em aventuras."]};
+extraSpecs.forEach(([id,title,emoji,labels]) => {
+ const questions = extraQuestionBank.map(([question,answers]) => [question, answers.map((answer,i)=>[answer, ['mente','coracao','coragem','criatividade'][i]])]);
+ data[id] = { title, questions, results: Object.fromEntries(Object.entries(extraResults).map(([key,value])=>[key,[value[0],labels[keys.indexOf(key)],value[2]]])) };
+});
+
 const dialog=document.querySelector("#quiz");
 const content=document.querySelector("#content");
 let quiz,step=0,scores={};
 document.querySelector("#year").textContent=new Date().getFullYear();
-function start(id){quiz=data[id];step=0;scores={};render();dialog.showModal();}
+function start(id){
+ quiz=data[id];
+ if(!quiz || !Array.isArray(quiz.questions) || !quiz.results){content.textContent="Este quiz não está disponível no momento. Atualize a página e tente novamente.";if(!dialog.open)dialog.showModal();return;}
+ step=0;scores={};render();
+ if(typeof dialog.showModal==="function"){if(!dialog.open)dialog.showModal();}else{dialog.setAttribute("open","");}
+}
 function render(){
  const [question,options]=quiz.questions[step];
  content.replaceChildren();
@@ -121,5 +136,5 @@ function result(){
 }
 function copy(text){if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>alert("Resultado copiado!")).catch(()=>alert(text));else alert(text);}
 document.querySelectorAll("[data-quiz]").forEach(button=>button.addEventListener("click",()=>start(button.dataset.quiz)));
-document.querySelector("#close").addEventListener("click",()=>dialog.close());
-dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
+document.querySelector("#close").addEventListener("click",()=>{if(typeof dialog.close==="function")dialog.close();else dialog.removeAttribute("open");});
+dialog.addEventListener("click",event=>{if(event.target===dialog){if(typeof dialog.close==="function")dialog.close();else dialog.removeAttribute("open");}});
